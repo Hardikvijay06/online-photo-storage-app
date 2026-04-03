@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OmniCloud | Unlimited Glassmorphic Photo Storage
 
-## Getting Started
+OmniCloud is a high-end, premium online photo storage application built with **Next.js**, featuring a stunning **glassmorphic interface** and a robust, "unlimited" storage architecture.
 
-First, run the development server:
+![OmniCloud Banner](https://images.unsplash.com/photo-1544391496-1ca7c9745b9e?auto=format&fit=crop&q=80&w=2000)
+
+## ✨ Features
+
+- 🔐 **Advanced Authentication**: Secure login, registration, and session management using JWT and HttpOnly cookies.
+- 🎨 **Glassmorphic Design**: A state-of-the-art UI with beautiful blurs, gradients, and micro-animations.
+- 🚀 **Unlimited Storage Architecture**: Dynamic storage management with a professional overview of your cloud usage.
+- 📸 **Smart Gallery**: Masonry grid layout with advanced search and multi-select deletion.
+- 💖 **Favorites & Actions**: Mark your best memories as favorites and view them in a dedicated space.
+- 🛠️ **Account Management**: Self-service account deletion and profile management.
+- 📱 **Fully Responsive**: Experience your memories on any device with a fluid, mobile-first design.
+
+## 🛠️ Technology Stack
+
+- **Framework**: Next.js (App Router)
+- **Styling**: Vanilla CSS (Custom Design System)
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+- **Auth**: Custom JWT session logic with `jose` and `bcryptjs`
+- **State**: React Context API
+- **Persistence**: Local Storage & File-based JSON Database
+
+## 🚀 Getting Started
+
+First, install the dependencies:
+
+```bash
+npm install
+```
+
+Then, run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔒 Security Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **JWT Sessions**: Tokens are signed and stored in secure, encrypted cookies.
+- **Password Hashing**: Industry-standard bcrypt hashing for user credentials.
+- **Route Protection**: Global middleware ensures your private photos stay private.
+- **Account Deletion**: Complete cleanup of user data upon account closure.
 
-## Learn More
+## 📄 License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is licensed under the MIT License.

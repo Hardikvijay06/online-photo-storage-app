@@ -25,7 +25,7 @@ import ConfirmationModal from "@/components/ConfirmationModal";
 
 export default function PhotoGrid() {
   const { photos, loading, addPhoto, removePhoto, removeMultiple, toggleFavorite } = useStorage();
-  const { searchQuery } = useSearch();
+  const { searchQuery, currentFilter } = useSearch();
   
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [viewingPhoto, setViewingPhoto] = useState<Photo | null>(null);
@@ -34,12 +34,20 @@ export default function PhotoGrid() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [showBatchDeleteConfirm, setShowBatchDeleteConfirm] = useState(false);
 
-  // Filter photos by search query
+  // Filter photos by search query and category
   const filteredPhotos = useMemo(() => {
-    return photos.filter(p => 
+    let filtered = photos.filter(p => 
       p.title.toLowerCase().includes(searchQuery.toLowerCase())
     );
-  }, [photos, searchQuery]);
+
+    if (currentFilter === 'favorites') {
+      filtered = filtered.filter(p => p.isFavorite);
+    }
+    
+    // Add other filters like 'albums', 'trash' if implemented
+    
+    return filtered;
+  }, [photos, searchQuery, currentFilter]);
 
   const formatSize = (bytes: number) => {
     const mb = bytes / (1024 * 1024);

@@ -9,23 +9,27 @@ import {
   Settings, 
   Cloud,
   ChevronRight,
-  HardDrive
+  HardDrive,
+  Heart
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
 import { useStorage } from "@/lib/storage";
+import { useSearch } from "@/lib/store";
 import { useMemo } from "react";
 
 const menuItems = [
-  { icon: LayoutGrid, label: "All Photos", active: true },
-  { icon: FolderHeart, label: "Albums", active: false },
-  { icon: Share2, label: "Shared", active: false },
-  { icon: Trash2, label: "Trash", active: false },
+  { icon: LayoutGrid, label: "All Photos", active: true, id: 'all' },
+  { icon: Heart, label: "Favorites", active: false, id: 'favorites' },
+  { icon: FolderHeart, label: "Albums", active: false, id: 'albums' },
+  { icon: Share2, label: "Shared", active: false, id: 'shared' },
+  { icon: Trash2, label: "Trash", active: false, id: 'trash' },
 ];
 
 export default function Sidebar() {
   const { user } = useAuth();
   const { photos } = useStorage();
+  const { currentFilter, setCurrentFilter } = useSearch();
 
   const storageUsageMeter = useMemo(() => {
     const totalBytes = photos.reduce((acc, photo) => acc + photo.size, 0);
@@ -59,31 +63,35 @@ export default function Sidebar() {
         <p style={{ fontSize: '0.75rem', fontWeight: 600, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.05em', paddingLeft: '0.8rem' }}>
           Library
         </p>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-          {menuItems.map((item, i) => (
-            <motion.div
-              key={i}
-              whileHover={{ x: 5 }}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '1rem',
-                padding: '0.8rem 1rem',
-                borderRadius: '12px',
-                cursor: 'pointer',
-                background: item.active ? 'rgba(99, 102, 241, 0.1)' : 'transparent',
-                color: item.active ? 'var(--primary)' : 'rgba(255,255,255,0.7)',
-                transition: 'all 0.2s',
-                fontWeight: item.active ? 600 : 400,
-              }}
-              className={item.active ? 'sidebar-active' : ''}
-            >
-              <item.icon size={20} />
-              <span style={{ fontSize: '0.95rem' }}>{item.label}</span>
-              {item.active && <div style={{ marginLeft: 'auto', width: '4px', height: '4px', background: 'var(--primary)', borderRadius: '50%', boxShadow: '0 0 10px var(--primary)' }} />}
-            </motion.div>
-          ))}
-        </div>
+  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+    {menuItems.map((item, i) => {
+      const isActive = currentFilter === item.id;
+      return (
+        <motion.div
+          key={i}
+          whileHover={{ x: 5 }}
+          onClick={() => setCurrentFilter(item.id)}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '1rem',
+            padding: '0.8rem 1rem',
+            borderRadius: '12px',
+            cursor: 'pointer',
+            background: isActive ? 'rgba(99, 102, 241, 0.1)' : 'transparent',
+            color: isActive ? 'var(--primary)' : 'rgba(255,255,255,0.7)',
+            transition: 'all 0.2s',
+            fontWeight: isActive ? 600 : 400,
+          }}
+          className={isActive ? 'sidebar-active' : ''}
+        >
+          <item.icon size={20} />
+          <span style={{ fontSize: '0.95rem' }}>{item.label}</span>
+          {isActive && <div style={{ marginLeft: 'auto', width: '4px', height: '4px', background: 'var(--primary)', borderRadius: '50%', boxShadow: '0 0 10px var(--primary)' }} />}
+        </motion.div>
+      );
+    })}
+  </div>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
