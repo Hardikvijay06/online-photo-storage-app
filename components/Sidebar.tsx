@@ -34,14 +34,14 @@ export default function Sidebar() {
   const storageUsageMeter = useMemo(() => {
     const totalBytes = photos.reduce((acc, photo) => acc + photo.size, 0);
     const totalGB = totalBytes / (1024 * 1024 * 1024);
-    // Display purposes: assume 50GB limit for the progress bar
-    const limitGB = 50; 
+    // Display purposes: high limit to simulate "Unlimited" as requested
+    const limitGB = 1024; 
     const percentage = Math.min((totalGB / limitGB) * 100, 100);
     
     return {
       used: totalGB.toFixed(2),
       percentage: percentage + "%",
-      limitText: limitGB + " GB"
+      limitText: "1 TB"
     };
   }, [photos]);
   return (
